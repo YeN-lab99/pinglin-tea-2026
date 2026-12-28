@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 防止搜尋引擎收錄，保護老師姓名與合照隱私 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>菲力安親老師小旅行 - 坪林茶香探索任務卡</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas for exporting worksheet as image -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper-bg: #f9f5eb;
+      --ink-brown: #4a3b2c;
+      --matcha-green: #7a9a5b;
+      --matcha-dark: #435d2d;
+      --teal-accent: #7b9ea1;
+      --terracotta: #d68c65;
+      --gold-accent: #e6b85c;
+      --stamp-red: #c94a38;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: #ece6d8;
+      background-image: radial-gradient(#d8cfbc 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink-brown);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Warm paper texture */
+    .worksheet-paper {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(166, 145, 114, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 253, 247, 0.85) 0%, rgba(249, 245, 235, 0.95) 100%);
+      background-size: 18px 18px, 100% 100%;
+      box-shadow: 0 12px 35px rgba(74, 59, 44, 0.14);
+    }
+
+    /* Title text outline effect */
+    .title-outline {
+      text-shadow:
+        -2px -2px 0 #4a3b2c,
+         2px -2px 0 #4a3b2c,
+        -2px  2px 0 #4a3b2c,
+         2px  2px 0 #4a3b2c,
+         0px  3px 0 rgba(74, 59, 44, 0.22);
+    }
+
+    /* Ribbon banner */
+    .ribbon-banner {
+      position: relative;
+      background: linear-gradient(180deg, #f3e4bd 0%, #e7d19b 100%);
+      border: 2px solid #8a6d43;
+      box-shadow: 0 3px 0 rgba(138, 109, 67, 0.25);
+    }
+
+    /* Underline input */
+    .underline-input {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #8f7e6a;
+      border-radius: 0;
+      padding: 2px 4px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .underline-input:focus {
+      outline: none;
+      border-bottom-color: #5b7a3d;
+      background-color: rgba(122, 154, 91, 0.08);
+    }
+
+    /* Custom checkbox */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #8f7e6a;
+      border-radius: 5px;
+      background-color: #fffdf8;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .custom-checkbox::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      transform: scale(0);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background-color: #ffffff;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .custom-checkbox:checked {
+      background-color: #6b8e4e;
+      border-color: #4f6f36;
+    }
+    .custom-checkbox:checked::before {
+      transform: scale(1);
+    }
+    .section-2 .custom-checkbox:checked {
+      background-color: #c96f44;
+      border-color: #a35531;
+    }
+
+    /* Auto Stamp Seal */
+    .card-stamp-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      border: 2px dashed #c8bba8;
+      background: rgba(250, 246, 238, 0.9);
+      color: #a99b88;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .card-stamp-btn.stamped-green {
+      border: 3px double #4d7c3f;
+      background: radial-gradient(circle, rgba(235, 246, 226, 0.95) 0%, rgba(214, 235, 198, 0.9) 100%);
+      color: #3a642e;
+      transform: rotate(-10deg);
+      box-shadow: 0 3px 8px rgba(77, 124, 63, 0.22);
+    }
+    .card-stamp-btn.stamped-red {
+      border: 3px double #c94a38;
+      background: radial-gradient(circle, rgba(255, 242, 238, 0.96) 0%, rgba(250, 222, 214, 0.92) 100%);
+      color: #b83b2a;
+      transform: rotate(-10deg);
+      box-shadow: 0 3px 8px rgba(201, 74, 56, 0.22);
+    }
+    @keyframes stampPop {
+      0% { transform: scale(1.65) rotate(-18deg); opacity: 0.4; }
+      65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-active {
+      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bottom Collection Slot */
+    .collection-slot {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .collection-slot.stamped {
+      border-color: #d9534f !important;
+      background: linear-gradient(135deg, #fff5f2 0%, #fde4dc 100%) !important;
+      color: #c9302c !important;
+      transform: scale(1.06);
+      box-shadow: 0 4px 10px rgba(201, 74, 56, 0.22);
+    }
+
+    /* Pill Navigation Bar */
+    .nav-pill-btn {
+      transition: all 0.2s ease;
+    }
+    .nav-pill-btn.active {
+      background-color: #5b7a3d;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(91, 122, 61, 0.3);
+    }
+    .nav-pill-btn:not(.active) {
+      color: #5c4e3e;
+    }
+    .nav-pill-btn:not(.active):hover {
+      background-color: rgba(122, 154, 91, 0.12);
+    }
+
+    /* Filter Pill */
+    .filter-pill.active {
+      background-color: #7a9a5b;
+      color: #ffffff;
+      border-color: #7a9a5b;
+    }
+
+    /* Polaroid Photo Frame */
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 6px 6px 14px 6px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(74, 59, 44, 0.16);
+      transform: rotate(-1.5deg);
+    }
+
+    /* Leader Official Seal */
+    .leader-seal-stamped {
+      border: 3px double #c94a38;
+      color: #c94a38;
+      background: rgba(255, 244, 242, 0.92);
+      transform: rotate(-4deg);
+      box-shadow: 0 2px 8px rgba(201, 74, 56, 0.2);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Print Styling */
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .worksheet-paper { box-shadow: none !important; border: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:px-4 md:py-6">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Toast -->
+  <div id="toast-indicator" class="no-print fixed top-16 right-4 z-50 bg-[#5b7a3d] text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full shadow-lg flex items-center gap-1.5 opacity-0 pointer-events-none transition-opacity duration-300">
+    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-text">已同步</span>
+  </div>
+
+  <!-- ================= STICKY TOP PILL NAVIGATION ================= -->
+  <nav class="no-print sticky top-3 z-40 max-w-md mx-auto mb-5 px-2">
+    <div class="bg-[#fcfaf5]/95 backdrop-blur-md border-2 border-[#dfd5c0] rounded-full p-1.5 shadow-lg flex items-center justify-between gap-1.5">
+      <button type="button" id="tab-btn-worksheet" class="nav-pill-btn active flex-1 py-2 px-3 sm:px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>📋 我的任務卡</span>
+      </button>
+      <button type="button" id="tab-btn-leaderboard" class="nav-pill-btn flex-1 py-2 px-3 sm:px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>🏆 闖關完成名單</span>
+        <span id="nav-participant-badge" class="bg-[#e6b85c] text-[#4a3b2c] text-[11px] font-black px-2 py-0.5 rounded-full leading-none">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= PAGE 1: MY WORKSHEET ================= -->
+  <div id="page-worksheet">
+    <!-- Main Worksheet Container (Captured by html2canvas) -->
+    <main id="worksheet-capture" class="worksheet-paper relative max-w-4xl mx-auto rounded-3xl overflow-hidden border-2 border-[#e3dac6] px-4 py-6 sm:px-8 sm:py-9">
+
+      <!-- Corner Decorative Tea Leaves SVGs -->
+      <svg class="pointer-events-none absolute -top-2 -left-2 w-24 sm:w-32 opacity-75" viewBox="0 0 120 120" fill="none">
+        <path d="M5 15 C30 10, 55 25, 65 50 C40 52, 15 40, 5 15 Z" fill="#8fb36b" stroke="#536e38" stroke-width="2"/>
+        <path d="M12 20 C30 28, 45 36, 60 47" stroke="#536e38" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M2 65 C18 52, 42 56, 52 72 C34 80, 14 78, 2 65 Z" fill="#b4cf92" stroke="#68854a" stroke-width="1.8"/>
+        <path d="M48 4 C65 2, 82 14, 86 30 C70 32, 54 22, 48 4 Z" fill="#a4c481" stroke="#5e7a41" stroke-width="1.8"/>
+      </svg>
+      <svg class="pointer-events-none absolute -top-2 -right-2 w-24 sm:w-32 opacity-75 transform -scale-x-100" viewBox="0 0 120 120" fill="none">
+        <path d="M5 15 C30 10, 55 25, 65 50 C40 52, 15 40, 5 15 Z" fill="#8fb36b" stroke="#536e38" stroke-width="2"/>
+        <path d="M12 20 C30 28, 45 36, 60 47" stroke="#536e38" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M2 65 C18 52, 42 56, 52 72 C34 80, 14 78, 2 65 Z" fill="#b4cf92" stroke="#68854a" stroke-width="1.8"/>
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-2 -left-2 w-24 sm:w-28 opacity-75 transform -scale-y-100" viewBox="0 0 120 120" fill="none">
+        <path d="M5 15 C30 10, 55 25, 65 50 C40 52, 15 40, 5 15 Z" fill="#8fb36b" stroke="#536e38" stroke-width="2"/>
+        <path d="M2 65 C18 52, 42 56, 52 72 C34 80, 14 78, 2 65 Z" fill="#b4cf92" stroke="#68854a" stroke-width="1.8"/>
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-2 -right-2 w-24 sm:w-28 opacity-75 transform scale-x-[-1] scale-y-[-1]" viewBox="0 0 120 120" fill="none">
+        <path d="M5 15 C30 10, 55 25, 65 50 C40 52, 15 40, 5 15 Z" fill="#8fb36b" stroke="#536e38" stroke-width="2"/>
+        <path d="M2 65 C18 52, 42 56, 52 72 C34 80, 14 78, 2 65 Z" fill="#b4cf92" stroke="#68854a" stroke-width="1.8"/>
+      </svg>
+
+      <!-- ================= HEADER ================= -->
+      <header class="relative z-10 text-center mb-6">
+        <h1 class="text-3xl sm:text-5xl font-black tracking-wider leading-tight title-outline select-none">
+          <span class="text-[#f0a57c]">菲</span><span class="text-[#f2be76]">力</span><span class="text-[#e7cf78]">安</span><span class="text-[#b8cf7a]">親</span><span class="text-[#8fc47e]">老</span><span class="text-[#89bfa6]">師</span><span class="text-[#85b3be]">小</span><span class="text-[#92a9c4]">旅</span><span class="text-[#b8a3c4]">行</span>
+        </h1>
+
+        <!-- Ribbon Subtitle -->
+        <div class="inline-block mt-3">
+          <div class="ribbon-banner px-6 sm:px-10 py-1.5 rounded-xl">
+            <p class="text-lg sm:text-2xl font-black tracking-widest text-[#5c4328]">
+              <span class="text-[#496e35]">坪林茶香</span>探索任務卡
+            </p>
+          </div>
+        </div>
+
+        <!-- Teacher Info Row -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto text-sm sm:text-base font-bold text-[#4a3b2c] px-2">
+          <label class="flex items-center gap-1.5">
+            <span class="whitespace-nowrap">老師姓名<span class="text-[#c94a38]">*</span>：</span>
+            <input type="text" id="teacher-name" data-save="teacherName" placeholder="必填，供同步名單" class="underline-input w-full font-medium text-[#3b2f24]">
+          </label>
+          <label class="flex items-center gap-1.5">
+            <span class="whitespace-nowrap">校區：</span>
+            <input type="text" id="teacher-campus" data-save="teacherCampus" list="campus-suggestions" placeholder="輸入或選擇校區" class="underline-input w-full font-medium text-[#3b2f24]">
+            <datalist id="campus-suggestions">
+              <option value="安康校"></option>
+              <option value="中正校"></option>
+              <option value="大豐校"></option>
+              <option value="北新校"></option>
+              <option value="校務中心"></option>
+            </datalist>
+          </label>
+          <label class="flex items-center gap-1.5">
+            <span class="whitespace-nowrap">日期：</span>
+            <input type="text" id="trip-date" data-save="tripDate" value="2026年12月29日" class="underline-input w-full font-medium text-[#3b2f24]">
+          </label>
+        </div>
+
+        <!-- Intro Callout Pill -->
+        <div class="mt-4 inline-flex items-center gap-2.5 bg-[#f7ebd1] border border-[#e3cfa2] rounded-full px-4 py-1.5 shadow-xs max-w-full">
+          <span class="text-lg sm:text-xl flex-shrink-0" aria-hidden="true">🕵️‍♀️</span>
+          <p class="text-xs sm:text-sm font-bold text-[#5d462e] text-left sm:text-center">
+            老師們出動！享受茶香與慢活時光，系統將自動幫您蓋章，集滿 <span class="text-[#c94a38] font-black">5 個章</span> 即可獲得小驚喜喔！
+          </p>
+        </div>
+      </header>
+
+      <!-- ================= SECTION 1: 坪林茶業博物館 ================= -->
+      <section class="relative z-10 mb-7">
+        <!-- Section 1 Header Bar -->
+        <div class="inline-flex items-center gap-2 bg-[#7a9a5b] text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-t-2xl sm:rounded-full shadow-sm mb-3">
+          <span>🍃</span>
+          <span>【任務一】坪林茶業博物館｜茶文化探索</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card 1: 茶葉變身記 -->
+          <article class="card-item bg-white/95 border-2 border-[#9bb87c] rounded-2xl p-4 shadow-sm flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-base sm:text-lg text-[#435d2d]">
+                  1. 茶葉變身記
+                  <span class="block sm:inline text-xs font-medium text-[#6f7e62]">(看展區勾選 3 個步驟並隨手繪)</span>
+                </h2>
+                <span id="hint-1" class="text-[11px] font-bold bg-[#f3ede0] text-[#7a6b5b] px-2.5 py-0.5 rounded-full whitespace-nowrap">還差 3 步驟與手繪</span>
+              </div>
+
+              <!-- Step Checkboxes -->
+              <div class="grid grid-cols-3 gap-y-2 gap-x-2 text-sm sm:text-base font-medium my-3">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c1_pick"><span>採茶</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c1_wither"><span>萎凋</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c1_fix"><span>殺菁</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c1_roll"><span>揉捻</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c1_dry"><span>乾燥</span></label>
+              </div>
+
+              <!-- Mini Drawing Canvas -->
+              <div class="mt-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold text-[#5c4e3e]">我的小插畫 <span class="font-normal text-[#8c7b6b]">(畫出茶葉或製茶印象)</span></span>
+                  <div class="no-print flex items-center gap-1.5">
+                    <button type="button" class="ink-btn w-5 h-5 rounded-full bg-[#4a7c38] ring-2 ring-offset-1 ring-[#4a7c38]" data-color="#4a7c38" title="茶葉綠"></button>
+                    <button type="button" class="ink-btn w-5 h-5 rounded-full bg-[#7c4d2b]" data-color="#7c4d2b" title="焙茶棕"></button>
+                    <button type="button" class="ink-btn w-5 h-5 rounded-full bg-[#333333]" data-color="#333333" title="炭墨黑"></button>
+                    <button type="button" class="ink-btn w-5 h-5 rounded-full bg-[#c94a4a]" data-color="#c94a4a" title="印泥紅"></button>
+                    <button type="button" id="canvas-undo" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#ece6d8] hover:bg-[#dfd7c5] text-[#5c4e3e]">復原</button>
+                    <button type="button" id="canvas-clear" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#fbeae7] hover:bg-[#f5d5cf] text-[#b83b2a]">清除</button>
+                  </div>
+                </div>
+                <div class="flex items-end gap-3">
+                  <div id="canvas-wrapper" class="flex-1 h-32 sm:h-36 bg-[#fcfaf5] border-2 border-dashed border-[#c7bca7] rounded-xl overflow-hidden relative touch-none">
+                    <canvas id="drawing-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+                  </div>
+                  <!-- Auto Stamp Indicator 1 -->
+                  <div class="card-stamp-btn" data-stamp-id="1" data-theme="green" aria-label="任務1自動蓋章區">
+                    <span>待完成</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: 聞聞看，這是什麼茶？ -->
+          <article class="card-item bg-white/95 border-2 border-[#9bb87c] rounded-2xl p-4 shadow-sm flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <h2 class="font-bold text-base sm:text-lg text-[#435d2d]">2. 聞聞看，這是什麼茶？</h2>
+                  <span id="hint-2" class="inline-block mt-1 text-[11px] font-bold bg-[#f3ede0] text-[#7a6b5b] px-2.5 py-0.5 rounded-full">請勾選香氣或填寫其他</span>
+                </div>
+                <!-- Small Tea Aroma SVG -->
+                <svg class="w-11 h-11 flex-shrink-0" viewBox="0 0 48 48" fill="none">
+                  <path d="M12 28 C16 20, 26 18, 32 24 C28 32, 18 34, 12 28 Z" fill="#8fb36b" stroke="#4f6f36" stroke-width="1.8"/>
+                  <path d="M24 22 C28 14, 38 14, 42 20 C38 26, 28 26, 24 22 Z" fill="#b4cf92" stroke="#4f6f36" stroke-width="1.8"/>
+                  <path d="M16 14 C16 10, 20 10, 20 6" stroke="#7b9ea1" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M24 12 C24 8, 28 8, 28 4" stroke="#7b9ea1" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="grid grid-cols-2 gap-y-3 gap-x-2 text-sm sm:text-base font-medium my-2">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c2_grass"><span>青草味</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c2_flower"><span>花香味</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c2_candy"><span>糖果香</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c2_potato"><span>烤地瓜香</span></label>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-between gap-3 mt-3">
+              <label class="flex items-center gap-2 flex-1 text-sm sm:text-base font-medium">
+                <input type="checkbox" class="custom-checkbox" data-save="c2_other_chk">
+                <span class="whitespace-nowrap">其他：</span>
+                <input type="text" data-save="c2_other_txt" placeholder="寫下聞到的香氣..." class="underline-input w-full text-sm">
+              </label>
+              <!-- Auto Stamp Indicator 2 -->
+              <div class="card-stamp-btn" data-stamp-id="2" data-theme="green" aria-label="任務2自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: 茶壺捉迷藏 -->
+          <article class="card-item bg-white/95 border-2 border-[#9bb87c] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h2 class="font-bold text-base sm:text-lg text-[#435d2d]">3. 茶壺捉迷藏</h2>
+                <span id="hint-3" class="text-[11px] font-bold bg-[#f3ede0] text-[#7a6b5b] px-2.5 py-0.5 rounded-full whitespace-nowrap">請輸入至少 2 字</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5c4e3e] mb-2">找出最特別或最有韻味的茶壺，寫下它的名字或特色：</p>
+            </div>
+            <div class="flex items-end justify-between gap-3 mt-1">
+              <textarea rows="2" data-save="c3_teapot" placeholder="例如：紫砂南瓜壺，造型圓潤可愛..." class="w-full bg-[#fcfaf5] border border-[#d6cbb6] rounded-xl p-2.5 text-sm focus:outline-none focus:border-[#5b7a3d] resize-none"></textarea>
+              <!-- Auto Stamp Indicator 3 -->
+              <div class="card-stamp-btn" data-stamp-id="3" data-theme="green" aria-label="任務3自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: 最美茶園合照 -->
+          <article class="card-item bg-white/95 border-2 border-[#9bb87c] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h2 class="font-bold text-base sm:text-lg text-[#435d2d]">4. 最美茶園合照</h2>
+                <span id="hint-4" class="text-[11px] font-bold bg-[#f3ede0] text-[#7a6b5b] px-2.5 py-0.5 rounded-full whitespace-nowrap">上傳合照或勾選完成</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5c4e3e] mb-2.5">和夥伴在庭園擺出優雅喝茶或比茶葉手勢，拍下美美合照！</p>
+
+              <!-- Photo Upload & Polaroid Preview -->
+              <div class="mb-2.5">
+                <div id="photo-preview-container" class="hidden mb-2.5 relative inline-block">
+                  <div class="polaroid-frame max-w-[170px]">
+                    <img id="photo-preview-img" src="" alt="茶園合照預覽" class="w-full h-28 object-cover rounded-sm">
+                    <p class="text-[11px] text-center text-[#7a6b5b] mt-1 font-bold">坪林最美茶園合照 🍵</p>
+                  </div>
+                  <button type="button" id="remove-photo-btn" class="no-print absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#c94a38] text-white text-xs font-bold shadow flex items-center justify-center cursor-pointer" title="移除照片">✕</button>
+                </div>
+
+                <label class="no-print inline-flex items-center gap-1.5 bg-[#eef5e6] hover:bg-[#e1edd3] text-[#435d2d] border border-[#9bb87c] text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer transition">
+                  <span>📷</span>
+                  <span id="photo-upload-label">上傳 / 拍攝合照</span>
+                  <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-between gap-3">
+              <label class="flex items-center gap-2 text-sm sm:text-base font-bold text-[#435d2d] cursor-pointer">
+                <input type="checkbox" id="c4-photo-chk" class="custom-checkbox" data-save="c4_photo_done">
+                <span>完成合照</span>
+              </label>
+              <!-- Auto Stamp Indicator 4 -->
+              <div class="card-stamp-btn" data-stamp-id="4" data-theme="green" aria-label="任務4自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: 坪林老街 ================= -->
+      <section class="section-2 relative z-10 mb-7">
+        <!-- Section 2 Header Bar -->
+        <div class="inline-flex items-center gap-2 bg-[#7b9ea1] text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-t-2xl sm:rounded-full shadow-sm mb-3">
+          <span>🍵</span>
+          <span>【任務二】坪林老街｜在地美食與慢活尋寶</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card 5: 「茶」字大搜查 (Terracotta) -->
+          <article class="card-item bg-white/95 border-2 border-[#e0a282] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-base sm:text-lg text-[#a35531]">
+                  5. 「茶」字大搜查
+                  <span class="block sm:inline text-xs font-medium text-[#8a6a58]">(找出 3 種茶葉美食)</span>
+                </h2>
+                <span id="hint-5" class="text-[11px] font-bold bg-[#fae9df] text-[#a35531] px-2.5 py-0.5 rounded-full whitespace-nowrap">還差 3 種美食</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-2 text-sm font-medium my-2.5">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c5_egg"><span>茶葉蛋</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c5_cake"><span>茶粿</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c5_bun"><span>茶饅頭</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c5_ice"><span>茶冰淇淋</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="custom-checkbox" data-save="c5_noodle"><span>茶油麵線</span></label>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-between gap-3 mt-1">
+              <label class="flex items-center gap-1.5 flex-1 text-sm font-medium">
+                <span class="whitespace-nowrap">我還發現了：</span>
+                <input type="text" data-save="c5_other" placeholder="其他茶美食..." class="underline-input w-full text-sm">
+              </label>
+              <!-- Auto Stamp Indicator 5 -->
+              <div class="card-stamp-btn" data-stamp-id="5" data-theme="red" aria-label="任務5自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: 老街的秘密角落 (Terracotta) -->
+          <article class="card-item bg-white/95 border-2 border-[#e0a282] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h2 class="font-bold text-base sm:text-lg text-[#a35531]">6. 老街的秘密角落</h2>
+                <span id="hint-6" class="text-[11px] font-bold bg-[#fae9df] text-[#a35531] px-2.5 py-0.5 rounded-full whitespace-nowrap">請輸入至少 2 字</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5c4e3e] mb-2">找出跟茶有關的特色招牌、綠色裝置或古早紅磚房，它在：</p>
+            </div>
+            <div class="flex items-end justify-between gap-3 mt-1">
+              <input type="text" data-save="c6_corner" placeholder="寫下店名或地點..." class="underline-input w-full text-sm py-1.5">
+              <!-- Auto Stamp Indicator 6 -->
+              <div class="card-stamp-btn" data-stamp-id="6" data-theme="red" aria-label="任務6自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 7: 茶香伴手禮推薦 (Teal) -->
+          <article class="card-item bg-white/95 border-2 border-[#8eb0b3] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h2 class="font-bold text-base sm:text-lg text-[#3f676b]">7. 茶香伴手禮推薦</h2>
+                <span id="hint-7" class="text-[11px] font-bold bg-[#e6f2f3] text-[#3f676b] px-2.5 py-0.5 rounded-full whitespace-nowrap">請輸入至少 2 字</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5c4e3e] mb-2">發現值得推薦的在地好物或點心是：</p>
+            </div>
+            <div class="flex items-end justify-between gap-3 mt-1">
+              <input type="text" data-save="c7_souvenir" placeholder="例如：包種茶牛軋糖、茶葉蛋..." class="underline-input w-full text-sm py-1.5">
+              <!-- Auto Stamp Indicator 7 -->
+              <div class="card-stamp-btn" data-stamp-id="7" data-theme="red" aria-label="任務7自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 8: 充電金句回報 (Teal) -->
+          <article class="card-item bg-white/95 border-2 border-[#8eb0b3] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h2 class="font-bold text-base sm:text-lg text-[#3f676b]">8. 充電金句回報</h2>
+                <span id="hint-8" class="text-[11px] font-bold bg-[#e6f2f3] text-[#3f676b] px-2.5 py-0.5 rounded-full whitespace-nowrap">請輸入至少 2 字</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5c4e3e] mb-2">今天坪林最療癒我的時刻是：</p>
+            </div>
+            <div class="flex items-end justify-between gap-3 mt-1">
+              <textarea rows="2" data-save="c8_quote" placeholder="寫下今天最放鬆、開心的瞬間..." class="w-full bg-[#fcfaf5] border border-[#cde0e2] rounded-xl p-2.5 text-sm focus:outline-none focus:border-[#567a7d] resize-none"></textarea>
+              <!-- Auto Stamp Indicator 8 -->
+              <div class="card-stamp-btn" data-stamp-id="8" data-theme="red" aria-label="任務8自動蓋章區">
+                <span>待完成</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= STAMP COLLECTION SECTION ================= -->
+      <section class="relative z-10 bg-[#fdf8e8] border-2 border-[#e6b85c] rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="inline-flex items-center gap-2 bg-[#f3d68b] text-[#5c4018] font-black text-sm sm:text-base px-4 py-1 rounded-full">
+            <span>🏆</span>
+            <span>老師闖關集章區</span>
+            <span class="text-xs font-bold opacity-85">(集滿 5 個章有小驚喜喔！)</span>
+          </div>
+          <div class="text-sm font-black text-[#8f5c1a]">
+            目前已集滿：<span id="stamp-count-header" class="text-xl text-[#c94a38]">0</span> / 8 章
+          </div>
+        </div>
+
+        <!-- Milestone Celebration Banner -->
+        <div id="milestone-banner" class="hidden mb-3 bg-gradient-to-r from-[#fbe7b2] via-[#fff4d4] to-[#fbe7b2] border border-[#e2b34c] text-[#8c4217] rounded-xl px-4 py-2 text-center text-xs sm:text-sm font-black shadow-xs">
+          🎉 恭喜老師集滿 5 個章！快找領隊認證兌換坪林小驚喜吧！
+        </div>
+
+        <!-- 8 Stamp Slots -->
+        <div id="stamp-slots-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 justify-items-center py-1"></div>
+      </section>
+
+      <!-- ================= FOOTER: LEADER CONFIRMATION ================= -->
+      <footer class="relative z-10 mt-6 flex flex-col sm:flex-row items-center justify-end gap-3 px-2">
+        <span class="text-sm sm:text-base font-bold text-[#4a3b2c]">領隊確認／認證章：</span>
+        <button type="button" id="leader-seal-btn" class="px-4 py-2 rounded-xl border-2 border-dashed border-[#c8bba8] bg-[#faf6ee] text-[#7a6b5b] text-xs sm:text-sm font-bold transition cursor-pointer">
+          集滿 5 章後由領隊核章
+        </button>
+      </footer>
+    </main>
+
+    <!-- ================= UTILITY ACTION BAR (NO-PRINT) ================= -->
+    <div class="no-print max-w-4xl mx-auto mt-5 mb-8 px-2 flex flex-wrap items-center justify-center gap-3">
+      <button type="button" id="btn-sync-now" class="flex items-center gap-2 bg-[#d68c65] hover:bg-[#c0754e] text-white font-bold text-sm px-5 py-3 rounded-full shadow-md transition active:scale-95 cursor-pointer">
+        <span>☁️ 立即同步進度到名單</span>
+      </button>
+
+      <button type="button" id="btn-export-png" class="flex items-center gap-2 bg-[#5b7a3d] hover:bg-[#49642f] text-white font-bold text-sm px-5 py-3 rounded-full shadow-md transition active:scale-95 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span>儲存為圖片 (分享用)</span>
+      </button>
+
+      <button type="button" id="btn-print" class="flex items-center gap-2 bg-[#7b9ea1] hover:bg-[#628386] text-white font-bold text-sm px-5 py-3 rounded-full shadow-md transition active:scale-95 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        <span>列印 / 存成 PDF</span>
+      </button>
+
+      <button type="button" id="btn-reset" class="flex items-center gap-2 bg-white hover:bg-[#fbeae7] text-[#b83b2a] border-2 border-[#e6b8b1] font-bold text-sm px-5 py-2.5 rounded-full shadow-sm transition active:scale-95 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <span>清空重填</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 2: LEADERBOARD / COMPLETION LIST ================= -->
+  <div id="page-leaderboard" class="hidden max-w-4xl mx-auto px-1 sm:px-2 pb-10">
+    <section class="worksheet-paper rounded-3xl border-2 border-[#e3dac6] p-4 sm:p-7">
+      <!-- Header -->
+      <div class="text-center mb-5">
+        <h2 class="text-2xl sm:text-3xl font-black text-[#435d2d] tracking-wide">🏆 坪林茶香闖關完成名單</h2>
+        <p class="text-xs sm:text-sm text-[#7a6b5b] mt-1">即時同步各校區老師的任務進度，點擊卡片可展開精彩分享喔！</p>
+        <div class="mt-2.5 flex justify-center">
+          <span id="cloud-status-pill" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#f3ede0] text-[#7a6b5b] border border-[#dfd5c0]">
+            ⚪ 正在檢查雲端連線狀態...
+          </span>
+        </div>
+
+        <!-- Leader Mode Entry & Active Banner -->
+        <div class="mt-3 flex justify-center">
+          <button type="button" id="btn-leader-mode-toggle" class="inline-flex items-center gap-1.5 bg-[#faf6ee] hover:bg-[#f2eadb] border border-[#d6cbb6] text-[#6d5c49] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs transition cursor-pointer active:scale-95">
+            <span>🔒</span>
+            <span>領隊核章模式</span>
+          </button>
+        </div>
+        <div id="leader-mode-banner" class="hidden mt-3 bg-[#fdf3dc] border-2 border-[#e6b85c] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-left">
+          <div class="text-xs sm:text-sm font-bold text-[#7c4d12] flex items-center gap-1.5 flex-wrap">
+            <span>🔓 領隊核章模式已開啟</span>
+            <span id="leader-cert-summary" class="text-[11px] bg-white/80 text-[#9c4221] border border-[#e6b85c] px-2 py-0.5 rounded-full font-black">已核章 0 / 已達標 0 人</span>
+          </div>
+          <button type="button" id="btn-leader-mode-lock" class="bg-[#8a6d43] hover:bg-[#6e5532] text-white text-xs font-bold px-3 py-1 rounded-full transition cursor-pointer active:scale-95">
+            鎖定退出
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Stat Cards -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-6">
+        <div class="bg-white/95 border-2 border-[#d8ceb8] rounded-2xl p-3 sm:p-4 text-center shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[#7a6b5b]">參與老師總數</div>
+          <div id="stat-total" class="text-2xl sm:text-3xl font-black text-[#4a3b2c] mt-1">0</div>
+        </div>
+        <div class="bg-[#fdf8e8] border-2 border-[#e6b85c] rounded-2xl p-3 sm:p-4 text-center shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[#9c4221]">🎉 已達標 (5章+)</div>
+          <div id="stat-qualified" class="text-2xl sm:text-3xl font-black text-[#c94a38] mt-1">0</div>
+        </div>
+        <div class="bg-[#eef5e6] border-2 border-[#9bb87c] rounded-2xl p-3 sm:p-4 text-center shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[#435d2d]">🏆 8關全制霸</div>
+          <div id="stat-allclear" class="text-2xl sm:text-3xl font-black text-[#4d7c3f] mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-[#d6cbb6] bg-white text-[#5c4e3e] whitespace-nowrap cursor-pointer" data-filter="all">全部</button>
+          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-[#d6cbb6] bg-white text-[#5c4e3e] whitespace-nowrap cursor-pointer" data-filter="qualified">🎉 已達標 (5章+)</button>
+          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-[#d6cbb6] bg-white text-[#5c4e3e] whitespace-nowrap cursor-pointer" data-filter="certified">💮 已認證</button>
+          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-[#d6cbb6] bg-white text-[#5c4e3e] whitespace-nowrap cursor-pointer" data-filter="inprogress">進行中</button>
+        </div>
+        <div class="relative flex-1 sm:max-w-xs">
+          <input type="text" id="leaderboard-search" placeholder="搜尋老師姓名或校區..." class="w-full bg-white border-2 border-[#d6cbb6] rounded-full pl-9 pr-4 py-1.5 text-sm focus:outline-none focus:border-[#7a9a5b]">
+          <svg class="w-4 h-4 text-[#9e8d77] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Teacher Cards List -->
+      <div id="leaderboard-list" class="space-y-3">
+        <div class="text-center py-12 text-[#8c7b6b] text-sm">
+          正在載入闖關名單...
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= CUSTOM CONFIRMATION MODAL ================= -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-[#fcfaf5] border-2 border-[#e3dac6] rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="text-3xl mb-2">🧹</div>
+      <h3 class="text-lg font-black text-[#4a3b2c] mb-1">確定要清空重填嗎？</h3>
+      <p class="text-xs sm:text-sm text-[#7a6b5b] mb-5">這將會清除目前的文字、手繪插畫、合照與所有集章紀錄，並同步移除名單上的資料喔。</p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" id="modal-cancel" class="px-5 py-2 rounded-full bg-[#ece6d8] hover:bg-[#dfd7c5] text-[#5c4e3e] font-bold text-sm cursor-pointer">取消</button>
+        <button type="button" id="modal-confirm" class="px-5 py-2 rounded-full bg-[#c94a38] hover:bg-[#a93828] text-white font-bold text-sm cursor-pointer">確定清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEADER PASSCODE MODAL ================= -->
+  <div id="leader-pin-modal" class="no-print fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-[#fcfaf5] border-2 border-[#e6b85c] rounded-2xl max-w-xs w-full p-6 text-center shadow-2xl">
+      <div class="text-3xl mb-1.5">🔑</div>
+      <h3 class="text-lg font-black text-[#4a3b2c] mb-1">解鎖領隊核章模式</h3>
+      <p class="text-xs text-[#7a6b5b] mb-4">請輸入領隊專屬通行密碼，即可在名單上直接認證發獎。</p>
+      <input
+        type="password"
+        id="leader-pin-input"
+        inputmode="numeric"
+        maxlength="8"
+        autocomplete="off"
+        placeholder="請輸入密碼"
+        class="w-full text-center text-xl font-black tracking-[0.35em] bg-white border-2 border-[#d6cbb6] rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#7a9a5b]"
+      >
+      <p id="leader-pin-error" class="hidden text-xs font-bold text-[#c94a38] mt-2">密碼不正確，請再試一次</p>
+      <div class="flex items-center justify-center gap-3 mt-5">
+        <button type="button" id="pin-modal-cancel" class="px-5 py-2 rounded-full bg-[#ece6d8] hover:bg-[#dfd7c5] text-[#5c4e3e] font-bold text-sm cursor-pointer">取消</button>
+        <button type="button" id="pin-modal-confirm" class="px-5 py-2 rounded-full bg-[#5b7a3d] hover:bg-[#49642f] text-white font-bold text-sm cursor-pointer">解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const TASK_NAMES = {
+      1: '茶葉變身記',
+      2: '聞聞看，這是什麼茶？',
+      3: '茶壺捉迷藏',
+      4: '最美茶園合照',
+      5: '「茶」字大搜查',
+      6: '老街的秘密角落',
+      7: '茶香伴手禮推薦',
+      8: '充電金句回報'
+    };
+
+    // Safe DOM helpers
+    function safeOn(target, event, handler, options) {
+      const el = typeof target === 'string' ? document.getElementById(target) : target;
+      if (el) el.addEventListener(event, handler, options);
+    }
+
+    // =========================================================================
+    // 🔧 GitHub Pages 專用 Firebase 設定區（方案 A）
+    // 已填入專案「pinglin-e3132」的 firebaseConfig，可直接下載存成 index.html 上傳
+    // =========================================================================
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC1fKHIgbeltZkwl-UATPU3NaKU0QJ8OKo",
+      authDomain: "pinglin-e3132.firebaseapp.com",
+      projectId: "pinglin-e3132",
+      storageBucket: "pinglin-e3132.firebasestorage.app",
+      messagingSenderId: "875844039987",
+      appId: "1:875844039987:web:ca1e21e48ccd44f97cfa46",
+      measurementId: "G-12P8HPG2RG"
+    };
+
+    function resolveFirebaseConfig() {
+      // 優先使用預覽環境內建設定；部署到 GitHub Pages 時改用上方 MANUAL_FIREBASE_CONFIG
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (err) {
+          console.error('Runtime firebaseConfig parse error:', err);
+        }
+      }
+      const isFilled =
+        MANUAL_FIREBASE_CONFIG &&
+        typeof MANUAL_FIREBASE_CONFIG.apiKey === 'string' &&
+        MANUAL_FIREBASE_CONFIG.apiKey.trim() !== '' &&
+        !MANUAL_FIREBASE_CONFIG.apiKey.includes('請貼上') &&
+        typeof MANUAL_FIREBASE_CONFIG.projectId === 'string' &&
+        MANUAL_FIREBASE_CONFIG.projectId.trim() !== '' &&
+        !MANUAL_FIREBASE_CONFIG.projectId.includes('請貼上');
+      return isFilled ? MANUAL_FIREBASE_CONFIG : null;
+    }
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pinglin-tea-2026';
+    const firebaseConfig = resolveFirebaseConfig();
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let allTeachers = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let hasLoadedOwnCloudDoc = false;
+    let syncDebounceTimer = null;
+
+    // Leader verification mode state
+    const LEADER_PASSCODE = '8858';
+    let isLeaderMode = false;
+    let pendingUnsealId = null;
+    let pendingUnsealTimer = null;
+
+    // In-memory state
+    let state = {
+      fields: { tripDate: '2026年12月29日' },
+      stamps: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false },
+      leaderSeal: null,
+      drawingDataUrl: null,
+      hasDrawing: false,
+      photoDataUrl: null,
+      celebrated: false
+    };
+
+    // Toast notification
+    let toastTimer = null;
+    function showToast(msg = '已自動同步') {
+      const el = document.getElementById('toast-indicator');
+      const textEl = document.getElementById('toast-text');
+      if (!el || !textEl) return;
+      textEl.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    // ================= TAB NAVIGATION =================
+    function switchTab(tab) {
+      const tabWorksheetBtn = document.getElementById('tab-btn-worksheet');
+      const tabLeaderboardBtn = document.getElementById('tab-btn-leaderboard');
+      const pageWorksheet = document.getElementById('page-worksheet');
+      const pageLeaderboard = document.getElementById('page-leaderboard');
+
+      if (tab === 'worksheet') {
+        tabWorksheetBtn?.classList.add('active');
+        tabLeaderboardBtn?.classList.remove('active');
+        pageWorksheet?.classList.remove('hidden');
+        pageLeaderboard?.classList.add('hidden');
+        setTimeout(() => resizeCanvas(state.drawingDataUrl), 60);
+      } else {
+        tabLeaderboardBtn?.classList.add('active');
+        tabWorksheetBtn?.classList.remove('active');
+        pageLeaderboard?.classList.remove('hidden');
+        pageWorksheet?.classList.add('hidden');
+        updateLocalFallbackEntry();
+        renderLeaderboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= 1. STAMP COLLECTION SLOTS =================
+    const slotIcons = [
+      `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>`,
+      `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4,19H20V21H4V19M4,7H18V12A5,5 0 0,1 13,17H9A5,5 0 0,1 4,12V7M18,9H20A2,2 0 0,1 22,11V12A2,2 0 0,1 20,14H18V9Z"/></svg>`,
+      `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="10" r="2"/><circle cx="11" cy="7.5" r="2"/><circle cx="15" cy="8.5" r="2"/><circle cx="18" cy="12" r="2"/><path d="M12,11.5C9.2,11.5 7,13.7 7,16.2C7,18 8.3,19 10,19C11,19 11.6,18.6 12,18.6C12.4,18.6 13,19 14,19C15.7,19 17,18 17,16.2C17,13.7 14.8,11.5 12,11.5Z"/></svg>`,
+      `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>`
+    ];
+
+    function renderStampSlots() {
+      const grid = document.getElementById('stamp-slots-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let i = 1; i <= 8; i++) {
+        const iconSvg = slotIcons[(i - 1) % 4];
+        const div = document.createElement('div');
+        div.dataset.slotId = i;
+        div.title = `${i}. ${TASK_NAMES[i]}`;
+        div.className = 'collection-slot w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#dfd3bc] bg-[#faf6ee] text-[#c4b59d] flex flex-col items-center justify-center relative select-none';
+        div.innerHTML = `<span class="text-[11px] font-black leading-none mb-0.5">${i}</span>${iconSvg}`;
+        grid.appendChild(div);
+      }
+    }
+
+    // ================= 2. AUTO-STAMP EVALUATION =================
+    function setHint(id, text, isDone) {
+      const el = document.getElementById(`hint-${id}`);
+      if (!el) return;
+      el.textContent = text;
+      if (isDone) {
+        el.className = 'text-[11px] font-bold bg-[#e9f0df] text-[#3e6931] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+      } else if (id === 5 || id === 6) {
+        el.className = 'text-[11px] font-bold bg-[#fae9df] text-[#a35531] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+      } else if (id === 7 || id === 8) {
+        el.className = 'text-[11px] font-bold bg-[#e6f2f3] text-[#3f676b] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+      } else {
+        el.className = 'text-[11px] font-bold bg-[#f3ede0] text-[#7a6b5b] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+      }
+    }
+
+    function evaluateAllTasks(notifyNewStamp = true) {
+      const f = state.fields;
+      const prevStamps = { ...state.stamps };
+
+      // Task 1: >= 3 steps AND hasDrawing
+      const c1Count = ['c1_pick', 'c1_wither', 'c1_fix', 'c1_roll', 'c1_dry'].filter(k => !!f[k]).length;
+      const c1StepsLeft = Math.max(0, 3 - c1Count);
+      const t1Done = c1Count >= 3 && !!state.hasDrawing;
+      if (t1Done) setHint(1, '✓ 已完成！', true);
+      else if (c1StepsLeft > 0 && !state.hasDrawing) setHint(1, `還差 ${c1StepsLeft} 步驟與手繪`, false);
+      else if (c1StepsLeft > 0) setHint(1, `還差 ${c1StepsLeft} 個步驟`, false);
+      else setHint(1, '還差手繪插畫', false);
+      state.stamps[1] = t1Done;
+
+      // Task 2: any aroma checked OR other text filled
+      const c2Any = !!(f.c2_grass || f.c2_flower || f.c2_candy || f.c2_potato);
+      const c2OtherTxt = (f.c2_other_txt || '').trim();
+      const t2Done = c2Any || c2OtherTxt.length > 0;
+      if (t2Done) setHint(2, '✓ 已完成！', true);
+      else if (f.c2_other_chk && !c2OtherTxt) setHint(2, '請填寫其他香氣', false);
+      else setHint(2, '請勾選香氣或填寫其他', false);
+      state.stamps[2] = t2Done;
+
+      // Task 3: teapot >= 2 chars
+      const t3Done = (f.c3_teapot || '').trim().length >= 2;
+      setHint(3, t3Done ? '✓ 已完成！' : '請輸入至少 2 字', t3Done);
+      state.stamps[3] = t3Done;
+
+      // Task 4: photo uploaded OR checkbox checked
+      const t4Done = !!state.photoDataUrl || !!f.c4_photo_done;
+      setHint(4, t4Done ? '✓ 已完成！' : '上傳合照或勾選完成', t4Done);
+      state.stamps[4] = t4Done;
+
+      // Task 5: foods checked + (other text ? 1 : 0) >= 3
+      const c5Foods = ['c5_egg', 'c5_cake', 'c5_bun', 'c5_ice', 'c5_noodle'].filter(k => !!f[k]).length;
+      const c5Extra = (f.c5_other || '').trim().length > 0 ? 1 : 0;
+      const c5Total = c5Foods + c5Extra;
+      const t5Done = c5Total >= 3;
+      setHint(5, t5Done ? '✓ 已完成！' : `還差 ${3 - c5Total} 種美食`, t5Done);
+      state.stamps[5] = t5Done;
+
+      // Task 6: corner >= 2 chars
+      const t6Done = (f.c6_corner || '').trim().length >= 2;
+      setHint(6, t6Done ? '✓ 已完成！' : '請輸入至少 2 字', t6Done);
+      state.stamps[6] = t6Done;
+
+      // Task 7: souvenir >= 2 chars
+      const t7Done = (f.c7_souvenir || '').trim().length >= 2;
+      setHint(7, t7Done ? '✓ 已完成！' : '請輸入至少 2 字', t7Done);
+      state.stamps[7] = t7Done;
+
+      // Task 8: quote >= 2 chars
+      const t8Done = (f.c8_quote || '').trim().length >= 2;
+      setHint(8, t8Done ? '✓ 已完成！' : '請輸入至少 2 字', t8Done);
+      state.stamps[8] = t8Done;
+
+      // Notify on newly earned stamp
+      if (notifyNewStamp) {
+        for (let i = 1; i <= 8; i++) {
+          if (!prevStamps[i] && state.stamps[i]) {
+            showToast(`🎉 任務 ${i}「${TASK_NAMES[i]}」已自動蓋章！`);
+          }
+        }
+      }
+
+      updateStampUI(prevStamps);
+      updateLocalFallbackEntry();
+    }
+
+    function updateStampUI(prevStamps = {}) {
+      let count = 0;
+      for (let i = 1; i <= 8; i++) {
+        const isStamped = !!state.stamps[i];
+        if (isStamped) count++;
+
+        const cardEl = document.querySelector(`.card-stamp-btn[data-stamp-id="${i}"]`);
+        if (cardEl) {
+          const theme = cardEl.dataset.theme;
+          const justStamped = !prevStamps[i] && isStamped;
+          cardEl.classList.remove('stamped-green', 'stamped-red');
+          if (!justStamped) cardEl.classList.remove('stamp-active');
+
+          if (isStamped) {
+            cardEl.classList.add(theme === 'green' ? 'stamped-green' : 'stamped-red');
+            if (justStamped) {
+              void cardEl.offsetWidth;
+              cardEl.classList.add('stamp-active');
+            }
+            cardEl.innerHTML = `<span class="text-[10px] tracking-widest opacity-80">★</span><span class="text-xs font-black">已通關</span><span class="text-[9px] opacity-75">NO.${i}</span>`;
+          } else {
+            cardEl.innerHTML = `<span>待完成</span>`;
+          }
+        }
+
+        const slotEl = document.querySelector(`.collection-slot[data-slot-id="${i}"]`);
+        if (slotEl) {
+          slotEl.classList.toggle('stamped', isStamped);
+        }
+      }
+
+      const headerCountEl = document.getElementById('stamp-count-header');
+      if (headerCountEl) headerCountEl.textContent = count;
+
+      const banner = document.getElementById('milestone-banner');
+      if (banner) {
+        if (count >= 5) {
+          banner.classList.remove('hidden');
+          if (!state.celebrated) {
+            state.celebrated = true;
+            launchConfetti();
+          }
+        } else {
+          banner.classList.add('hidden');
+          state.celebrated = false;
+        }
+      }
+
+      updateLeaderSealUI();
+    }
+
+    // ================= 3. CONFETTI EFFECT =================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#7a9a5b', '#e6b85c', '#d68c65', '#7b9ea1', '#c94a38', '#f2cf7e'];
+      const particles = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 7 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y < canvas.height + 20) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        frame++;
+        if (alive && frame < 180) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // ================= 4. DRAWING CANVAS (CARD 1) =================
+    let canvas = null;
+    let ctx = null;
+    let isDrawing = false;
+    let currentColor = '#4a7c38';
+    let undoStack = [];
+
+    function resizeCanvas(restoreDataUrl = null) {
+      if (!canvas || !ctx) return;
+      const wrapper = document.getElementById('canvas-wrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const prevData = restoreDataUrl || (state.hasDrawing && canvas.width > 0 ? canvas.toDataURL() : null);
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3;
+
+      if (prevData) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = prevData;
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      if (!canvas || !ctx) return;
+      e.preventDefault();
+      isDrawing = true;
+      undoStack.push({ data: canvas.toDataURL(), hadDrawing: state.hasDrawing });
+      if (undoStack.length > 20) undoStack.shift();
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = 3;
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing || !ctx) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      if (!isDrawing || !canvas || !ctx) return;
+      isDrawing = false;
+      ctx.closePath();
+      state.hasDrawing = true;
+      state.drawingDataUrl = canvas.toDataURL('image/png');
+      evaluateAllTasks(true);
+      scheduleCloudSync();
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('drawing-canvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+
+      safeOn(canvas, 'mousedown', startDraw);
+      safeOn(canvas, 'mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      safeOn(canvas, 'touchstart', startDraw, { passive: false });
+      safeOn(canvas, 'touchmove', moveDraw, { passive: false });
+      safeOn(canvas, 'touchend', endDraw);
+
+      document.querySelectorAll('.ink-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentColor = btn.dataset.color;
+          document.querySelectorAll('.ink-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-[#4a7c38]'));
+          btn.classList.add('ring-2', 'ring-offset-1');
+          btn.style.setProperty('--tw-ring-color', currentColor);
+        });
+      });
+
+      safeOn('canvas-undo', 'click', () => {
+        if (undoStack.length === 0) return;
+        const last = undoStack.pop();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        state.hasDrawing = last.hadDrawing;
+        if (last.hadDrawing) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            state.drawingDataUrl = canvas.toDataURL('image/png');
+            evaluateAllTasks(true);
+            scheduleCloudSync();
+          };
+          img.src = last.data;
+        } else {
+          state.drawingDataUrl = null;
+          evaluateAllTasks(true);
+          scheduleCloudSync();
+        }
+      });
+
+      safeOn('canvas-clear', 'click', () => {
+        undoStack.push({ data: canvas.toDataURL(), hadDrawing: state.hasDrawing });
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        state.drawingDataUrl = null;
+        state.hasDrawing = false;
+        evaluateAllTasks(true);
+        scheduleCloudSync();
+      });
+    }
+
+    // ================= 5. PHOTO UPLOAD (CARD 4) =================
+    function updatePhotoUI() {
+      const photoContainer = document.getElementById('photo-preview-container');
+      const photoImg = document.getElementById('photo-preview-img');
+      const photoLabel = document.getElementById('photo-upload-label');
+      if (!photoContainer || !photoImg) return;
+
+      if (state.photoDataUrl) {
+        photoImg.src = state.photoDataUrl;
+        photoContainer.classList.remove('hidden');
+        if (photoLabel) photoLabel.textContent = '更換合照';
+      } else {
+        photoImg.src = '';
+        photoContainer.classList.add('hidden');
+        if (photoLabel) photoLabel.textContent = '上傳 / 拍攝合照';
+      }
+    }
+
+    function initPhotoUpload() {
+      const photoInput = document.getElementById('photo-upload-input');
+      safeOn(photoInput, 'change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 360;
+            const scale = Math.min(1, maxW / img.width);
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = img.width * scale;
+            tempCanvas.height = img.height * scale;
+            tempCanvas.getContext('2d').drawImage(img, 0, 0, tempCanvas.width, tempCanvas.height);
+            state.photoDataUrl = tempCanvas.toDataURL('image/jpeg', 0.65);
+
+            const chk = document.getElementById('c4-photo-chk');
+            if (chk) chk.checked = true;
+            state.fields['c4_photo_done'] = true;
+            updatePhotoUI();
+            evaluateAllTasks(true);
+            scheduleCloudSync();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        photoInput.value = '';
+      });
+
+      safeOn('remove-photo-btn', 'click', () => {
+        state.photoDataUrl = null;
+        updatePhotoUI();
+        evaluateAllTasks(true);
+        scheduleCloudSync();
+      });
+    }
+
+    // ================= 6. LEADER OFFICIAL SEAL =================
+    function updateLeaderSealUI() {
+      const leaderBtn = document.getElementById('leader-seal-btn');
+      if (!leaderBtn) return;
+      const stampCount = Object.values(state.stamps).filter(Boolean).length;
+
+      if (state.leaderSeal) {
+        leaderBtn.className = 'leader-seal-stamped px-4 py-1.5 rounded-lg text-xs font-black tracking-wider cursor-default text-center leading-tight';
+        leaderBtn.innerHTML = `<div>菲力領隊認證・任務達成</div><div class="text-[10px] font-bold opacity-80 mt-0.5">${escapeHtml(state.leaderSeal.time || '')}</div>`;
+      } else if (stampCount >= 5) {
+        leaderBtn.className = 'px-4 py-2 rounded-xl border-2 border-dashed border-[#e2b34c] bg-[#fdf3dc] hover:bg-[#fae9c0] text-[#9c4221] text-xs sm:text-sm font-bold transition cursor-pointer';
+        leaderBtn.textContent = '🎉 已達標！請找領隊核章發獎';
+      } else {
+        leaderBtn.className = 'px-4 py-2 rounded-xl border-2 border-dashed border-[#c8bba8] bg-[#faf6ee] hover:bg-[#f2eadb] text-[#7a6b5b] text-xs sm:text-sm font-bold transition cursor-pointer';
+        leaderBtn.textContent = '集滿 5 章後由領隊核章';
+      }
+    }
+
+    function initLeaderSeal() {
+      // Display-only on teacher's worksheet; actual stamping is done by the leader on Page 2
+      safeOn('leader-seal-btn', 'click', () => {
+        if (state.leaderSeal) {
+          showToast('💮 領隊已完成認證蓋章，恭喜獲得小驚喜！');
+          return;
+        }
+        const stampCount = Object.values(state.stamps).filter(Boolean).length;
+        if (stampCount >= 5) {
+          showToast('請出示姓名給領隊，由領隊從「闖關完成名單」進行核章喔！');
+        } else {
+          showToast(`再集 ${5 - stampCount} 個章達標後，即可請領隊核章喔！`);
+        }
+      });
+    }
+
+    // ================= 7. BIND INPUTS =================
+    function applyFieldsToDOM() {
+      document.querySelectorAll('[data-save]').forEach(el => {
+        const key = el.dataset.save;
+        if (state.fields[key] !== undefined) {
+          if (el.type === 'checkbox') el.checked = !!state.fields[key];
+          else el.value = state.fields[key];
+        }
+      });
+    }
+
+    function bindInputs() {
+      document.querySelectorAll('[data-save]').forEach(el => {
+        const key = el.dataset.save;
+        const evt = el.type === 'checkbox' ? 'change' : 'input';
+        el.addEventListener(evt, () => {
+          state.fields[key] = el.type === 'checkbox' ? el.checked : el.value;
+          evaluateAllTasks(true);
+          scheduleCloudSync();
+        });
+      });
+    }
+
+    // ================= 8. CLOUD SYNC & LOCAL FALLBACK =================
+    function buildOwnPayload() {
+      const name = (state.fields.teacherName || '').trim();
+      const stampCount = Object.values(state.stamps).filter(Boolean).length;
+      // Omit leaderSeal so teacher's auto-sync never overwrites leader's certification
+      return {
+        id: currentUser?.uid || 'local-me',
+        teacherName: name,
+        teacherCampus: (state.fields.teacherCampus || '').trim() || '未填寫校區',
+        stampCount,
+        stamps: { ...state.stamps },
+        fields: { ...state.fields },
+        photoDataUrl: state.photoDataUrl || null,
+        drawingDataUrl: state.drawingDataUrl || null,
+        updatedAt: Date.now()
+      };
+    }
+
+    function updateLocalFallbackEntry() {
+      // When offline / without Firebase config, still reflect own progress in the leaderboard
+      if (db && currentUser) return;
+      const payload = buildOwnPayload();
+      payload.leaderSeal = state.leaderSeal;
+      const idx = allTeachers.findIndex(t => t.id === 'local-me');
+      if (payload.teacherName) {
+        if (idx >= 0) allTeachers[idx] = payload;
+        else allTeachers.push(payload);
+      } else if (idx >= 0) {
+        allTeachers.splice(idx, 1);
+      }
+      updateLeaderboardStatsAndBadge();
+    }
+
+    function setCloudStatus(mode, text) {
+      const pill = document.getElementById('cloud-status-pill');
+      if (!pill) return;
+      pill.textContent = text;
+      const styles = {
+        connected: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#e9f0df] text-[#3e6931] border border-[#9bb87c]',
+        local: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#f3ede0] text-[#7a6b5b] border border-[#dfd5c0]',
+        loading: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#fdf3dc] text-[#9c4221] border border-[#e6b85c]',
+        error: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#fbeae7] text-[#b83b2a] border border-[#e6b8b1]'
+      };
+      pill.className = styles[mode] || styles.local;
+    }
+
+    async function initFirebase() {
+      if (!firebaseConfig) {
+        setCloudStatus('local', '⚪ 本機預覽模式（尚未填入 Firebase 設定）');
+        updateLocalFallbackEntry();
+        renderLeaderboard();
+        return;
+      }
+      setCloudStatus('loading', '🟡 正在連線雲端資料庫...');
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        listenToTeachersCollection();
+      } catch (err) {
+        console.error('Cloud init error:', err);
+        if (err?.code === 'auth/operation-not-allowed') {
+          setCloudStatus('error', '🔴 請先至 Firebase 開啟「匿名登入 (Anonymous)」');
+        } else if (err?.code === 'auth/invalid-api-key') {
+          setCloudStatus('error', '🔴 Firebase apiKey 有誤，請檢查設定');
+        } else {
+          setCloudStatus('error', '🔴 雲端連線異常，目前暫用本機模式');
+        }
+        updateLocalFallbackEntry();
+        renderLeaderboard();
+      }
+    }
+
+    function listenToTeachersCollection() {
+      if (!db || !currentUser) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'pinglin_teachers');
+      onSnapshot(
+        colRef,
+        (snapshot) => {
+          setCloudStatus('connected', '🟢 雲端即時同步中（資料自動保存）');
+          allTeachers = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            allTeachers.push({ id: docSnap.id, ...data });
+
+            if (docSnap.id === currentUser.uid && !hasLoadedOwnCloudDoc) {
+              hasLoadedOwnCloudDoc = true;
+              if (data.fields) state.fields = { ...state.fields, ...data.fields };
+              state.leaderSeal = data.leaderSeal || null;
+              if (data.photoDataUrl) state.photoDataUrl = data.photoDataUrl;
+              if (data.drawingDataUrl) {
+                state.drawingDataUrl = data.drawingDataUrl;
+                state.hasDrawing = true;
+              }
+              applyFieldsToDOM();
+              updatePhotoUI();
+              updateLeaderSealUI();
+              resizeCanvas(state.drawingDataUrl);
+              evaluateAllTasks(false);
+            } else if (docSnap.id === currentUser.uid && hasLoadedOwnCloudDoc) {
+              // Keep leader certification live-synced when approved from leader's device
+              const prevSeal = state.leaderSeal;
+              const incomingSeal = data.leaderSeal || null;
+              state.leaderSeal = incomingSeal;
+              updateLeaderSealUI();
+              if (!prevSeal && incomingSeal) {
+                launchConfetti();
+                showToast('💮 領隊已完成認證蓋章！快去領取小驚喜吧！');
+              } else if (prevSeal && !incomingSeal) {
+                showToast('領隊已撤銷認證章');
+              }
+            }
+          });
+          hasLoadedOwnCloudDoc = true;
+          updateLeaderboardStatsAndBadge();
+          renderLeaderboard();
+        },
+        (error) => {
+          console.error('Snapshot error:', error);
+          if (error?.code === 'permission-denied') {
+            setCloudStatus('error', '🔴 權限不足，請確認 Firestore 安全規則已發布');
+          } else {
+            setCloudStatus('error', '🔴 讀取雲端名單失敗，請稍後重試');
+          }
+        }
+      );
+    }
+
+    function scheduleCloudSync() {
+      if (!db || !currentUser) return;
+      const name = (state.fields.teacherName || '').trim();
+      if (!name) return;
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(() => syncToCloud(true), 1000);
+    }
+
+    async function syncToCloud(silent = false) {
+      const name = (state.fields.teacherName || '').trim();
+      if (!name) {
+        if (!silent) {
+          showToast('請先填寫「老師姓名」才能同步到名單喔！');
+          document.getElementById('teacher-name')?.focus();
+        }
+        return;
+      }
+
+      if (!db || !currentUser) {
+        updateLocalFallbackEntry();
+        renderLeaderboard();
+        if (!silent) showToast('已更新本機預覽名單！');
+        return;
+      }
+
+      const payload = buildOwnPayload();
+      delete payload.id;
+
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'pinglin_teachers', currentUser.uid);
+        // Merge so leaderSeal set by the leader is preserved
+        await setDoc(docRef, payload, { merge: true });
+        if (!silent) showToast('☁️ 已成功同步進度到闖關名單！');
+      } catch (err) {
+        console.error('Sync error:', err);
+        if (!silent) showToast('同步失敗，請稍後再試');
+      }
+    }
+
+    // ================= 9. LEADERBOARD RENDERING =================
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function updateLeaderboardStatsAndBadge() {
+      const total = allTeachers.length;
+      const qualified = allTeachers.filter(t => (t.stampCount || 0) >= 5).length;
+      const certified = allTeachers.filter(t => !!t.leaderSeal).length;
+      const allClear = allTeachers.filter(t => (t.stampCount || 0) >= 8).length;
+
+      const badge = document.getElementById('nav-participant-badge');
+      const statTotal = document.getElementById('stat-total');
+      const statQualified = document.getElementById('stat-qualified');
+      const statAllclear = document.getElementById('stat-allclear');
+      const certSummary = document.getElementById('leader-cert-summary');
+
+      if (badge) badge.textContent = total;
+      if (statTotal) statTotal.textContent = total;
+      if (statQualified) statQualified.textContent = qualified;
+      if (statAllclear) statAllclear.textContent = allClear;
+      if (certSummary) certSummary.textContent = `已核章 ${certified} / 已達標 ${qualified} 人`;
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboard-list');
+      if (!container) return;
+      let list = [...allTeachers];
+
+      if (currentFilter === 'qualified') list = list.filter(t => (t.stampCount || 0) >= 5);
+      else if (currentFilter === 'certified') list = list.filter(t => !!t.leaderSeal);
+      else if (currentFilter === 'inprogress') list = list.filter(t => (t.stampCount || 0) < 5);
+
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        list = list.filter(t =>
+          (t.teacherName || '').toLowerCase().includes(q) ||
+          (t.teacherCampus || '').toLowerCase().includes(q)
+        );
+      }
+
+      list.sort((a, b) => (b.stampCount || 0) - (a.stampCount || 0) || (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 bg-white/70 rounded-2xl border border-dashed border-[#d6cbb6] text-[#8c7b6b] text-sm">目前還沒有符合條件的老師紀錄，快到「我的任務卡」填寫姓名並開始闖關吧！</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((t) => {
+        const count = t.stampCount || 0;
+        const pct = Math.round((count / 8) * 100);
+        const isMe = (currentUser && t.id === currentUser.uid) || t.id === 'local-me';
+        const stamps = t.stamps || {};
+        const f = t.fields || {};
+        const safeId = escapeHtml(t.id);
+
+        let badgesHtml = '';
+        if (count >= 8) badgesHtml += `<span class="bg-[#e9f0df] text-[#3e6931] border border-[#9bb87c] text-[11px] font-bold px-2 py-0.5 rounded-full">🏆 全制霸</span>`;
+        else if (count >= 5) badgesHtml += `<span class="bg-[#fdf3dc] text-[#9c4221] border border-[#e6b85c] text-[11px] font-bold px-2 py-0.5 rounded-full">🎉 已達標</span>`;
+        if (t.leaderSeal) badgesHtml += `<span class="bg-[#fbeae7] text-[#b83b2a] border border-[#e6b8b1] text-[11px] font-bold px-2 py-0.5 rounded-full">💮 領隊已認證</span>`;
+
+        const dotsHtml = [1, 2, 3, 4, 5, 6, 7, 8].map(i => {
+          const done = !!stamps[i];
+          return `<span title="${i}. ${TASK_NAMES[i]} (${done ? '已完成' : '未完成'})" class="w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center ${done ? 'bg-[#7a9a5b] text-white shadow-xs' : 'bg-[#ece6d8] text-[#a99b88]'}">${done ? '✓' : i}</span>`;
+        }).join('');
+
+        // Leader certification bar (placed outside <details> so taps never interfere with expand/collapse)
+        let leaderBarHtml = '';
+        if (isLeaderMode) {
+          if (t.leaderSeal) {
+            const isConfirming = pendingUnsealId === t.id;
+            leaderBarHtml = `
+              <div class="px-4 py-2.5 bg-[#fff5f2] border-t border-[#f2d4cc] flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black text-[#b83b2a] flex items-center gap-1">
+                  <span>💮 已於 ${escapeHtml(t.leaderSeal.time || '')} 認證發獎</span>
+                </span>
+                <button type="button" class="leader-unseal-btn text-xs font-bold px-3 py-1 rounded-full border transition cursor-pointer ${isConfirming ? 'bg-[#c94a38] text-white border-[#c94a38]' : 'bg-white text-[#9e6b62] border-[#e6c3bc] hover:bg-[#fbeae7]'}" data-teacher-id="${safeId}">
+                  ${isConfirming ? '再點一次確定撤銷' : '撤銷認證'}
+                </button>
+              </div>
+            `;
+          } else if (count >= 5) {
+            leaderBarHtml = `
+              <div class="px-4 py-2.5 bg-[#fdf8e8] border-t border-[#edd9a3] flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#8a601b]">已集滿 ${count} 章，符合領獎資格</span>
+                <button type="button" class="leader-certify-btn bg-[#c94a38] hover:bg-[#b03c2c] text-white text-xs font-black px-4 py-1.5 rounded-full shadow-sm transition active:scale-95 cursor-pointer" data-teacher-id="${safeId}">
+                  💮 認證蓋章（發獎）
+                </button>
+              </div>
+            `;
+          } else {
+            leaderBarHtml = `
+              <div class="px-4 py-2 bg-[#f5f1e8] border-t border-[#e8dfd0] flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#9a8b78]">🔒 尚差 ${5 - count} 章達標，暫無法核章</span>
+                <span class="text-[11px] font-bold bg-[#e6dfd2] text-[#8c7b6b] px-2.5 py-0.5 rounded-full">未達門檻</span>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div class="bg-white/95 border-2 ${isMe ? 'border-[#7a9a5b]' : 'border-[#e3dac6]'} rounded-2xl shadow-sm overflow-hidden transition">
+            <details class="group">
+              <summary class="list-none cursor-pointer p-4 flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-black text-base sm:text-lg text-[#4a3b2c]">${escapeHtml(t.teacherName)}${isMe ? ' <span class="text-xs font-bold text-[#5b7a3d]">(我)</span>' : ''}</span>
+                    <span class="text-xs font-bold bg-[#f3ede0] text-[#6d5c49] px-2.5 py-0.5 rounded-full">${escapeHtml(t.teacherCampus)}</span>
+                    ${badgesHtml}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-black text-sm sm:text-base ${count >= 5 ? 'text-[#c94a38]' : 'text-[#5b7a3d]'}">${count} / 8 章</span>
+                    <svg class="w-4 h-4 text-[#8c7b6b] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-[#ece6d8] rounded-full overflow-hidden">
+                  <div class="h-full ${count >= 5 ? 'bg-[#7a9a5b]' : 'bg-[#d68c65]'} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+
+                <!-- 8 Mini Task Dots -->
+                <div class="flex items-center justify-between gap-1 pt-0.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">${dotsHtml}</div>
+                  <span class="text-[11px] text-[#9e8d77] hidden sm:inline">點擊展開分享</span>
+                </div>
+              </summary>
+
+              <!-- Expandable Details -->
+              <div class="px-4 pb-4 pt-2 border-t border-[#efe7d8] bg-[#fcfaf5] text-xs sm:text-sm space-y-2 text-[#5c4e3e]">
+                ${f.c8_quote ? `<div><span class="font-bold text-[#3f676b]">💬 充電金句：</span>${escapeHtml(f.c8_quote)}</div>` : ''}
+                ${f.c7_souvenir ? `<div><span class="font-bold text-[#3f676b]">🎁 伴手禮推薦：</span>${escapeHtml(f.c7_souvenir)}</div>` : ''}
+                ${f.c3_teapot ? `<div><span class="font-bold text-[#435d2d]">🫖 茶壺特色：</span>${escapeHtml(f.c3_teapot)}</div>` : ''}
+                ${f.c6_corner ? `<div><span class="font-bold text-[#a35531]">🏮 老街秘密角落：</span>${escapeHtml(f.c6_corner)}</div>` : ''}
+                ${t.photoDataUrl ? `<div class="pt-1"><div class="polaroid-frame inline-block max-w-[160px]"><img src="${t.photoDataUrl}" alt="茶園合照" class="w-full h-28 object-cover rounded-sm"><p class="text-[10px] text-center text-[#7a6b5b] mt-1 font-bold">茶園合照 🍵</p></div></div>` : ''}
+                ${(!f.c8_quote && !f.c7_souvenir && !f.c3_teapot && !f.c6_corner && !t.photoDataUrl) ? `<div class="text-[#9e8d77] italic">尚未填寫文字分享或上傳合照</div>` : ''}
+              </div>
+            </details>
+            ${leaderBarHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= 9.5 LEADER VERIFICATION MODE =================
+    function updateLeaderModeUI() {
+      const toggleBtn = document.getElementById('btn-leader-mode-toggle');
+      const banner = document.getElementById('leader-mode-banner');
+      if (isLeaderMode) {
+        toggleBtn?.classList.add('hidden');
+        banner?.classList.remove('hidden');
+      } else {
+        toggleBtn?.classList.remove('hidden');
+        banner?.classList.add('hidden');
+        pendingUnsealId = null;
+        clearTimeout(pendingUnsealTimer);
+      }
+      updateLeaderboardStatsAndBadge();
+      renderLeaderboard();
+    }
+
+    async function setTeacherSeal(teacherId, shouldCertify) {
+      const target = allTeachers.find(t => t.id === teacherId);
+      if (!target) return;
+
+      if (shouldCertify && (target.stampCount || 0) < 5) {
+        showToast('此老師尚未集滿 5 個章，無法核章喔！');
+        return;
+      }
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const newSeal = shouldCertify ? { time: `${hh}:${mm}` } : null;
+
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'pinglin_teachers', teacherId);
+          await setDoc(docRef, { leaderSeal: newSeal }, { merge: true });
+          showToast(shouldCertify
+            ? `💮 已完成「${target.teacherName}」認證蓋章！`
+            : `已撤銷「${target.teacherName}」的認證章`);
+        } catch (err) {
+          console.error('Leader certify error:', err);
+          showToast('認證寫入失敗，請確認網路連線');
+        }
+      } else {
+        // Local single-device preview mode
+        target.leaderSeal = newSeal;
+        if (teacherId === 'local-me') {
+          state.leaderSeal = newSeal;
+          updateLeaderSealUI();
+        }
+        updateLeaderboardStatsAndBadge();
+        renderLeaderboard();
+        if (shouldCertify) {
+          launchConfetti();
+          showToast(`💮 已完成「${target.teacherName}」認證蓋章！`);
+        } else {
+          showToast(`已撤銷「${target.teacherName}」的認證章`);
+        }
+      }
+    }
+
+    function initLeaderMode() {
+      const modal = document.getElementById('leader-pin-modal');
+      const input = document.getElementById('leader-pin-input');
+      const errText = document.getElementById('leader-pin-error');
+
+      const closeModal = () => {
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+        if (input) input.value = '';
+        errText?.classList.add('hidden');
+      };
+
+      const submitPin = () => {
+        const val = (input?.value || '').trim();
+        if (val === LEADER_PASSCODE) {
+          isLeaderMode = true;
+          closeModal();
+          updateLeaderModeUI();
+          showToast('🔓 領隊核章模式已解鎖！');
+        } else {
+          errText?.classList.remove('hidden');
+          if (input) {
+            input.value = '';
+            input.focus();
+          }
+        }
+      };
+
+      safeOn('btn-leader-mode-toggle', 'click', () => {
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+        errText?.classList.add('hidden');
+        setTimeout(() => input?.focus(), 60);
+      });
+
+      safeOn('btn-leader-mode-lock', 'click', () => {
+        isLeaderMode = false;
+        updateLeaderModeUI();
+        showToast('🔒 已鎖定並退出領隊核章模式');
+      });
+
+      safeOn('pin-modal-cancel', 'click', closeModal);
+      safeOn('pin-modal-confirm', 'click', submitPin);
+      safeOn(input, 'keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitPin();
+        }
+      });
+
+      // Delegated clicks for certify / revoke buttons on teacher cards
+      safeOn('leaderboard-list', 'click', (e) => {
+        const certifyBtn = e.target.closest('.leader-certify-btn');
+        if (certifyBtn) {
+          pendingUnsealId = null;
+          clearTimeout(pendingUnsealTimer);
+          setTeacherSeal(certifyBtn.dataset.teacherId, true);
+          return;
+        }
+
+        const unsealBtn = e.target.closest('.leader-unseal-btn');
+        if (unsealBtn) {
+          const tid = unsealBtn.dataset.teacherId;
+          if (pendingUnsealId === tid) {
+            pendingUnsealId = null;
+            clearTimeout(pendingUnsealTimer);
+            setTeacherSeal(tid, false);
+          } else {
+            // Require second tap within 3.5s to prevent accidental revocation
+            pendingUnsealId = tid;
+            renderLeaderboard();
+            clearTimeout(pendingUnsealTimer);
+            pendingUnsealTimer = setTimeout(() => {
+              pendingUnsealId = null;
+              renderLeaderboard();
+            }, 3500);
+          }
+        }
+      });
+    }
+
+    // ================= 10. UTILITY ACTIONS & MODAL =================
+    function initActions() {
+      safeOn('tab-btn-worksheet', 'click', () => switchTab('worksheet'));
+      safeOn('tab-btn-leaderboard', 'click', () => switchTab('leaderboard'));
+      safeOn('btn-sync-now', 'click', () => syncToCloud(false));
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderLeaderboard();
+        });
+      });
+
+      safeOn('leaderboard-search', 'input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderLeaderboard();
+      });
+
+      safeOn('btn-export-png', 'click', async () => {
+        const btn = document.getElementById('btn-export-png');
+        const target = document.getElementById('worksheet-capture');
+        if (!btn || !target || typeof html2canvas === 'undefined') return;
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span>正在產生圖片...</span>`;
+        try {
+          const canvasOut = await html2canvas(target, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#f9f5eb',
+            ignoreElements: (el) => el.classList.contains('no-print')
+          });
+          const link = document.createElement('a');
+          const teacherName = (document.getElementById('teacher-name')?.value || '老師').trim();
+          link.download = `坪林茶香探索任務卡_${teacherName}.png`;
+          link.href = canvasOut.toDataURL('image/png');
+          link.click();
+          showToast('圖片已下載，可分享至 LINE 群組！');
+        } catch (err) {
+          console.error(err);
+          showToast('圖片產生失敗，請稍後再試');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      });
+
+      safeOn('btn-print', 'click', () => window.print());
+
+      const resetModal = document.getElementById('reset-modal');
+      safeOn('btn-reset', 'click', () => {
+        resetModal?.classList.remove('hidden');
+        resetModal?.classList.add('flex');
+      });
+      safeOn('modal-cancel', 'click', () => {
+        resetModal?.classList.add('hidden');
+        resetModal?.classList.remove('flex');
+      });
+      safeOn('modal-confirm', 'click', async () => {
+        state = {
+          fields: { tripDate: '2026年12月29日' },
+          stamps: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false },
+          leaderSeal: null,
+          drawingDataUrl: null,
+          hasDrawing: false,
+          photoDataUrl: null,
+          celebrated: false
+        };
+        document.querySelectorAll('[data-save]').forEach(el => {
+          if (el.type === 'checkbox') el.checked = false;
+          else if (el.id === 'trip-date') el.value = '2026年12月29日';
+          else el.value = '';
+        });
+        if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        undoStack = [];
+        updatePhotoUI();
+        updateLeaderSealUI();
+        evaluateAllTasks(false);
+
+        if (db && currentUser) {
+          try {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pinglin_teachers', currentUser.uid));
+          } catch (e) {
+            console.warn('Delete doc warning:', e);
+          }
+        } else {
+          updateLocalFallbackEntry();
+          renderLeaderboard();
+        }
+
+        resetModal?.classList.add('hidden');
+        resetModal?.classList.remove('flex');
+        showToast('已清空所有內容');
+      });
+    }
+
+    // ================= INITIALIZATION =================
+    function initApp() {
+      renderStampSlots();
+      initCanvas();
+      initPhotoUpload();
+      initLeaderSeal();
+      initLeaderMode();
+      initActions();
+      bindInputs();
+      applyFieldsToDOM();
+      updatePhotoUI();
+      updateLeaderSealUI();
+      evaluateAllTasks(false);
+      resizeCanvas();
+      initFirebase();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => resizeCanvas(state.drawingDataUrl), 200);
+    });
+  </script>
+</body>
+</html>
