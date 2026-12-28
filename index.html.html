@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 防止搜尋引擎收錄，保護老師姓名與合照隱私 -->
+  <meta name="robots" content="noindex, nofollow">
   <title>菲力安親老師小旅行 - 坪林茶香探索任務卡</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -632,6 +634,11 @@
       <div class="text-center mb-5">
         <h2 class="text-2xl sm:text-3xl font-black text-[#435d2d] tracking-wide">🏆 坪林茶香闖關完成名單</h2>
         <p class="text-xs sm:text-sm text-[#7a6b5b] mt-1">即時同步各校區老師的任務進度，點擊卡片可展開精彩分享喔！</p>
+        <div class="mt-2.5 flex justify-center">
+          <span id="cloud-status-pill" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#f3ede0] text-[#7a6b5b] border border-[#dfd5c0]">
+            ⚪ 正在檢查雲端連線狀態...
+          </span>
+        </div>
 
         <!-- Leader Mode Entry & Active Banner -->
         <div class="mt-3 flex justify-center">
@@ -748,9 +755,42 @@
       if (el) el.addEventListener(event, handler, options);
     }
 
-    // Cloud config (provided by runtime if available)
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    // =========================================================================
+    // 🔧 GitHub Pages 專用 Firebase 設定區（方案 A）
+    // 已填入專案「pinglin-e3132」的 firebaseConfig，可直接下載存成 index.html 上傳
+    // =========================================================================
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC1fKHIgbeltZkwl-UATPU3NaKU0QJ8OKo",
+      authDomain: "pinglin-e3132.firebaseapp.com",
+      projectId: "pinglin-e3132",
+      storageBucket: "pinglin-e3132.firebasestorage.app",
+      messagingSenderId: "875844039987",
+      appId: "1:875844039987:web:ca1e21e48ccd44f97cfa46",
+      measurementId: "G-12P8HPG2RG"
+    };
+
+    function resolveFirebaseConfig() {
+      // 優先使用預覽環境內建設定；部署到 GitHub Pages 時改用上方 MANUAL_FIREBASE_CONFIG
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (err) {
+          console.error('Runtime firebaseConfig parse error:', err);
+        }
+      }
+      const isFilled =
+        MANUAL_FIREBASE_CONFIG &&
+        typeof MANUAL_FIREBASE_CONFIG.apiKey === 'string' &&
+        MANUAL_FIREBASE_CONFIG.apiKey.trim() !== '' &&
+        !MANUAL_FIREBASE_CONFIG.apiKey.includes('請貼上') &&
+        typeof MANUAL_FIREBASE_CONFIG.projectId === 'string' &&
+        MANUAL_FIREBASE_CONFIG.projectId.trim() !== '' &&
+        !MANUAL_FIREBASE_CONFIG.projectId.includes('請貼上');
+      return isFilled ? MANUAL_FIREBASE_CONFIG : null;
+    }
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pinglin-tea-2026';
+    const firebaseConfig = resolveFirebaseConfig();
     let db = null;
     let auth = null;
     let currentUser = null;
@@ -1283,12 +1323,27 @@
       updateLeaderboardStatsAndBadge();
     }
 
+    function setCloudStatus(mode, text) {
+      const pill = document.getElementById('cloud-status-pill');
+      if (!pill) return;
+      pill.textContent = text;
+      const styles = {
+        connected: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#e9f0df] text-[#3e6931] border border-[#9bb87c]',
+        local: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#f3ede0] text-[#7a6b5b] border border-[#dfd5c0]',
+        loading: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#fdf3dc] text-[#9c4221] border border-[#e6b85c]',
+        error: 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#fbeae7] text-[#b83b2a] border border-[#e6b8b1]'
+      };
+      pill.className = styles[mode] || styles.local;
+    }
+
     async function initFirebase() {
       if (!firebaseConfig) {
+        setCloudStatus('local', '⚪ 本機預覽模式（尚未填入 Firebase 設定）');
         updateLocalFallbackEntry();
         renderLeaderboard();
         return;
       }
+      setCloudStatus('loading', '🟡 正在連線雲端資料庫...');
       try {
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
@@ -1305,6 +1360,13 @@
         listenToTeachersCollection();
       } catch (err) {
         console.error('Cloud init error:', err);
+        if (err?.code === 'auth/operation-not-allowed') {
+          setCloudStatus('error', '🔴 請先至 Firebase 開啟「匿名登入 (Anonymous)」');
+        } else if (err?.code === 'auth/invalid-api-key') {
+          setCloudStatus('error', '🔴 Firebase apiKey 有誤，請檢查設定');
+        } else {
+          setCloudStatus('error', '🔴 雲端連線異常，目前暫用本機模式');
+        }
         updateLocalFallbackEntry();
         renderLeaderboard();
       }
@@ -1316,6 +1378,7 @@
       onSnapshot(
         colRef,
         (snapshot) => {
+          setCloudStatus('connected', '🟢 雲端即時同步中（資料自動保存）');
           allTeachers = [];
           snapshot.forEach((docSnap) => {
             const data = docSnap.data();
@@ -1355,6 +1418,11 @@
         },
         (error) => {
           console.error('Snapshot error:', error);
+          if (error?.code === 'permission-denied') {
+            setCloudStatus('error', '🔴 權限不足，請確認 Firestore 安全規則已發布');
+          } else {
+            setCloudStatus('error', '🔴 讀取雲端名單失敗，請稍後重試');
+          }
         }
       );
     }
